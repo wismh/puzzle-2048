@@ -9,6 +9,7 @@ namespace Project.Features.CubeModule
         
         private CubeType _type;
         private CubeMergeController _cubeMergeController;
+        private CubePool _cubePool;
         
         public CubeType Type
         {
@@ -21,14 +22,20 @@ namespace Project.Features.CubeModule
         }
         
         [Inject]
-        public void InjectDependencies(CubeMergeController.Factory mergeControllerFactory)
+        public void InjectDependencies(CubePool cubePool, CubeMergeController.Factory mergeControllerFactory)
         {
+            _cubePool = cubePool;
             _cubeMergeController = mergeControllerFactory.Create(this);
         }
 
         public void OnCollisionEnter(Collision collision)
         {
             _cubeMergeController.OnCollisionEnter(collision);
+        }
+
+        public void Destroy()
+        {
+            _cubePool.Despawn(this);
         }
     }
 }

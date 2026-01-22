@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using Zenject;
 
 namespace Project.Features.CubeModule
@@ -7,7 +8,9 @@ namespace Project.Features.CubeModule
     [CreateAssetMenu(menuName = "Project/CubeModule/Installer", fileName = "CubeModuleInstaller")]    
     public class CubeModuleInstaller : ScriptableObjectInstaller<CubeModuleInstaller>
     {
-        [field: SerializeField] public List<CubeType> BaseTypes { get; private set; }
+        [SerializeField] private List<CubeType> _baseTypes;
+        [SerializeField] private int _initialPoolSize;
+        [SerializeField] private CubeContext _cubePrefab;
         
         public override void InstallBindings()
         {
@@ -17,7 +20,19 @@ namespace Project.Features.CubeModule
 
             Container.Bind<CubeTypeFactory>()
                 .AsSingle()
-                .WithArguments(BaseTypes.AsReadOnly());
+                .WithArguments(_baseTypes.AsReadOnly());
+
+            Container.Bind<CubeFactory>()
+                .AsSingle();
+
+            Container
+                .BindFactory<CubeContext, CubeMergeController, CubeMergeController.Factory>()
+                .AsTransient();
+
+            Container
+                .BindMemoryPool<CubeContext, CubePool>()
+                .WithInitialSize(_initialPoolSize)
+                .FromComponentInNewPrefab(_cubePrefab);
         }
     }
 }

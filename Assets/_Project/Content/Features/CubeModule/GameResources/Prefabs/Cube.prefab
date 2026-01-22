@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5319846429141170604}
   - component: {fileID: 8058322330408352614}
+  - component: {fileID: 7916980356860857456}
+  - component: {fileID: 1451354463977816835}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -45,6 +47,47 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8a90e914424ab654ca4b60916982d7a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CubeView
+  _meshRenderer: {fileID: 7663546545380248344}
+--- !u!114 &7916980356860857456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7302569032314404780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b6cc6371284d14b0bc5f21ae39c069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.CubeContext
+  _view: {fileID: 8058322330408352614}
+--- !u!54 &1451354463977816835
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7302569032314404780}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1 &7378577106850650358
 GameObject:
   m_ObjectHideFlags: 0
