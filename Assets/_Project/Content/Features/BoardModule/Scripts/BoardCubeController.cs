@@ -36,13 +36,13 @@ namespace Project.Features.BoardModule
             Dispose();
         }
         
-        public void Initialize()
+        private void Initialize()
         {
             _inputManager.OnDrag += Drag;
             _inputManager.OnRelease += Release;
         }
         
-        public void Dispose()
+        private void Dispose()
         {
             _inputManager.OnDrag -= Drag;
             _inputManager.OnRelease -= Release;

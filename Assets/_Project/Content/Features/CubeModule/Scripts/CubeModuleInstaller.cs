@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
+using Project.Core.AssetLoaderModule;
+using Project.Generated;
 using UnityEngine;
-using UnityEngine.Serialization;
 using Zenject;
 
 namespace Project.Features.CubeModule
@@ -14,6 +15,17 @@ namespace Project.Features.CubeModule
         
         public override void InstallBindings()
         {
+            Container.DeclareSignal<CubeMergeSignal>();
+            
+            var addressablesAssetLoaderService = Container.Resolve<IAddressablesAssetLoaderService>();
+            var cubeConfig = addressablesAssetLoaderService.LoadAsset<CubeConfig>(
+                Address.DefaultLocalGroup.CubeConfig
+            );
+            
+            Container.Bind<CubeConfig>()
+                .FromInstance(cubeConfig)
+                .AsSingle();
+            
             Container.Bind<IColorStrategy>()
                 .To<OverflowBlueColorStrategy>()
                 .AsSingle();

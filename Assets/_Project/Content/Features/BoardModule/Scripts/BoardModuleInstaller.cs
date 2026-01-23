@@ -13,7 +13,7 @@ namespace Project.Features.BoardModule
         {
             var addressablesAssetLoaderService = Container.Resolve<IAddressablesAssetLoaderService>();
             var boardConfig = addressablesAssetLoaderService.LoadAsset<BoardConfig>(
-                Address.DefaultLocalGroup.BoardConfig_Default
+                Address.DefaultLocalGroup.BoardConfig
             );
             
             Container.Bind<BoardConfig>()

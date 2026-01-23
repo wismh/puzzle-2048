@@ -7,16 +7,27 @@ namespace Project.Features.CubeModule
     {
         private readonly CubeTypeFactory _cubeTypeFactory;
         private readonly CubeContext _context;
+        private readonly CubeConfig _cubeConfig;
+        private readonly SignalBus _signalBus;
         
-        public CubeMergeController(CubeContext context, CubeTypeFactory cubeTypeFactory)
+        public CubeMergeController(
+            CubeContext context, 
+            CubeTypeFactory cubeTypeFactory,
+            CubeConfig config,
+            SignalBus signalBus)
         {
             _cubeTypeFactory = cubeTypeFactory;
+            _signalBus = signalBus;
+            _cubeConfig = config;
             _context = context;
         }
         
         public void OnCollisionEnter(Collision collision)
         {
             if (!collision.transform.TryGetComponent<CubeContext>(out var cubeContext))
+                return;
+
+            if (collision.impulse.sqrMagnitude < _cubeConfig.MinSqrImpulseToMerge)
                 return;
             
             if (cubeContext.Type.Number == _context.Type.Number)
@@ -25,8 +36,12 @@ namespace Project.Features.CubeModule
 
         private void Merge(CubeContext cube)
         {
-            cube.Destroy(); 
             _context.Type = _cubeTypeFactory.Get(_context.Type.Number * 2);
+            cube.Destroy();    
+            
+            _signalBus.Fire(new CubeMergeSignal() {
+                CubeType = _context.Type
+            });
         }
         
         public class Factory : PlaceholderFactory<CubeContext, CubeMergeController> {}

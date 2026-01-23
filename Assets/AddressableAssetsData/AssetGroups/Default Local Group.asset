@@ -15,8 +15,13 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 3faeda38c00b7484f86e8baf96ab4436
   m_SerializeEntries:
+  - m_GUID: 397defa99f27de04b9d288f4d8446f1b
+    m_Address: CubeConfig
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 79be9051eec7cd84890f04dbb733d114
-    m_Address: BoardConfig_Default
+    m_Address: BoardConfig
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

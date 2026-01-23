@@ -12,6 +12,7 @@ namespace Project.Features.GameBootstrapModule
     {
         public override void InstallBindings()
         {
+            SignalBusInstaller.Install(Container);
             SceneLoaderServiceModuleInstaller.Install(Container);
             GameFlowStateMachineInstaller.Install(Container);
             AssetLoaderInstaller.Install(Container);
