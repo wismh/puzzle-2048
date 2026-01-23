@@ -24,7 +24,10 @@ namespace Project.Features.BoardModule
         public void SetCubePosition(Vector3 position)
         {
             _cube.isKinematic = true;
-            _cube.position = position;
+            _cube.position = new Vector3(
+                position.x, 
+                _cube.position.y,
+                _cube.position.z);
         }
 
         public void Shoot(Vector3 direction)
