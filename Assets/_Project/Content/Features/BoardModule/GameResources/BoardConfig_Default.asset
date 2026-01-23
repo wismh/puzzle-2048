@@ -13,3 +13,5 @@ MonoBehaviour:
   m_Name: BoardConfig_Default
   m_EditorClassIdentifier: Assembly-CSharp::Project.Features.BoardModule.BoardConfig
   <SpawnDelay>k__BackingField: 500
+  <Force>k__BackingField: 20
+  <MaxStretch>k__BackingField: 1

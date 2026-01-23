@@ -5,17 +5,19 @@ namespace Project.Features.BoardModule
     public class BoardView : MonoBehaviour
     {
         [SerializeField] private Rigidbody _cube;
-        [SerializeField] private float _force = 20f;
-        [SerializeField] private float _maxStretch = 2f;
         [SerializeField] private Transform _startPoint;
 
         public Transform StartPoint => _startPoint;
         public Vector3 StartPosition => _startPoint.position;
-        public Vector3 CubePosition => _cube.position;
-        public float MaxStretch => _maxStretch;
 
         public void SetCurrentCube(Rigidbody cube)
         {
+            if (!cube)
+            {
+                _cube = null;
+                return;
+            }
+            
             _cube = cube;
             _cube.transform.SetParent(transform);
             _cube.transform.position = StartPosition;
@@ -23,6 +25,9 @@ namespace Project.Features.BoardModule
         
         public void SetCubePosition(Vector3 position)
         {
+            if (!_cube)
+                return;
+            
             _cube.isKinematic = true;
             _cube.position = new Vector3(
                 position.x, 
@@ -30,11 +35,12 @@ namespace Project.Features.BoardModule
                 _cube.position.z);
         }
 
-        public void Shoot(Vector3 direction)
+        public void Shoot(float force)
         {
             _cube.isKinematic = false;
             _cube.linearVelocity = Vector3.zero;
-            _cube.AddForce(direction * _force, ForceMode.Impulse);
+            _cube.AddForce(_startPoint.forward * force, ForceMode.Impulse);
+            SetCurrentCube(null);
         }
     }
 }

@@ -5,5 +5,7 @@ namespace Project.Features.BoardModule
     public class BoardConfig : ScriptableObject
     {
         [field: SerializeField] public int SpawnDelay { get; private set; }
+        [field: SerializeField] public float Force { get; private set; }
+        [field: SerializeField] public float MaxStretch { get; private set; }
     }
 }

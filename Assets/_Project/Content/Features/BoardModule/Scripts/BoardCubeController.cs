@@ -12,10 +12,12 @@ namespace Project.Features.BoardModule
         private readonly BoardView _view;
         private readonly Camera _camera;
         private readonly InputManager _inputManager;
+        private readonly BoardConfig _boardConfig;
         
         private bool _isDragging;
         
         public BoardCubeController(
+            BoardConfig boardConfig,
             BoardView boardView,
             InputManager inputManager,
             Camera camera
@@ -23,6 +25,7 @@ namespace Project.Features.BoardModule
         {
             _camera = camera;
             _view = boardView;
+            _boardConfig = boardConfig;
             _inputManager = inputManager;
             
             Initialize();
@@ -63,9 +66,7 @@ namespace Project.Features.BoardModule
                 return;
 
             _isDragging = false;
-
-            var direction = _view.StartPosition - _view.CubePosition;
-            _view.Shoot(direction);   
+            _view.Shoot(_boardConfig.Force);   
             
             OnShoot?.Invoke();
         }
@@ -73,7 +74,7 @@ namespace Project.Features.BoardModule
         private Vector3 Clamp(Vector3 pos)
         {
             var offset = pos - _view.StartPosition;
-            offset = Vector3.ClampMagnitude(offset, _view.MaxStretch);
+            offset = Vector3.ClampMagnitude(offset, _boardConfig.MaxStretch);
             return _view.StartPosition + offset;
         }
         

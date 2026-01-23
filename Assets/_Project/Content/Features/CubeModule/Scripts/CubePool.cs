@@ -1,4 +1,5 @@
-﻿using Zenject;
+﻿using UnityEngine;
+using Zenject;
 
 namespace Project.Features.CubeModule
 {
@@ -6,6 +7,11 @@ namespace Project.Features.CubeModule
     {
         protected override void Reinitialize(CubeContext item)
         {
+            var rd = item.GetComponent<Rigidbody>();
+            rd.isKinematic = true;
+            rd.linearVelocity = Vector3.zero;
+            
+            item.transform.rotation = Quaternion.identity;
             item.gameObject.SetActive(true);
         }
 
