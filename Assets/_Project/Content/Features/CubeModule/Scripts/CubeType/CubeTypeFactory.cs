@@ -24,11 +24,9 @@ namespace Project.Features.CubeModule
         {
             if (_cache.TryGetValue(number, out var cached))
                 return cached;
-
-            var color = _colorStrategy.GetColor(number, _baseTypes);
-
+            
             var type = ScriptableObject.CreateInstance<CubeType>();
-            type.Init(number, color);
+            type.Init(number, 0);
 
             _cache[number] = type;
             return type;

@@ -19,5 +19,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9b9d771ed27f3d34eadbab917db1a0b3, type: 2}
   - {fileID: 11400000, guid: 102448fdb6e45e94a8533a663c3f38f3, type: 2}
   - {fileID: 11400000, guid: a3b2578d210167944bb42c026a1311d7, type: 2}
+  - {fileID: 11400000, guid: df95254174f643d429508b45217f3b5a, type: 2}
+  - {fileID: 11400000, guid: 90901e4a26738464f96a1b62b9a39876, type: 2}
+  - {fileID: 11400000, guid: a896fcdcc0134654b81109e34dd76e09, type: 2}
+  - {fileID: 11400000, guid: 4d20dd72dcf91704b9ef3c618ba9da0e, type: 2}
+  - {fileID: 11400000, guid: 25d7be945bfb5ea44b636fa4545f87d7, type: 2}
+  - {fileID: 11400000, guid: da125b8711055334889beb3156c00573, type: 2}
   _initialPoolSize: 10
   _cubePrefab: {fileID: 7916980356860857456, guid: 27755af5c3dc0074b9703b72320b0172, type: 3}

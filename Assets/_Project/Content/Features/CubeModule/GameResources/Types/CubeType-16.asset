@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: CubeType-16
   m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.CubeType
   <Number>k__BackingField: 16
-  <Color>k__BackingField: {r: 0.40188956, g: 1, b: 0.09019607, a: 1}
+  <TileId>k__BackingField: 3

@@ -6,12 +6,12 @@ namespace Project.Features.CubeModule
     public class CubeType : ScriptableObject
     {
         [field: SerializeField] public int Number { get; private set; }
-        [field: SerializeField] public Color Color { get; private set; }
+        [field: SerializeField] public int TileId { get; private set; }
 
-        public void Init(int number, Color color)
+        public void Init(int number, int tileId)
         {
             Number = number;
-            Color = color;
+            TileId = tileId;
         }
     }
 }

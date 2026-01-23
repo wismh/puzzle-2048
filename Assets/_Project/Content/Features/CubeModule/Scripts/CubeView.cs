@@ -6,9 +6,20 @@ namespace Project.Features.CubeModule
     {
         [SerializeField] private MeshRenderer _meshRenderer;
         
+        private static readonly int k_tileIndexId = Shader.PropertyToID("_TileIndex");
+        
+        private MaterialPropertyBlock _mpb;
+    
+        private void Awake() 
+        {
+            _mpb = new MaterialPropertyBlock();
+        }
+        
         public void SetType(CubeType type)
         {
-            _meshRenderer.material.color = type.Color;
+            _meshRenderer.GetPropertyBlock(_mpb);
+            _mpb.SetFloat(k_tileIndexId, type.TileId);
+            _meshRenderer.SetPropertyBlock(_mpb);
         }
     }
 }

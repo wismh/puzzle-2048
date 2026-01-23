@@ -19,7 +19,7 @@ namespace Project.Features.CubeModule
 
             int delta = number - maxType.Number;
 
-            Color.RGBToHSV(maxType.Color, out float h, out float s, out float v);
+            Color.RGBToHSV(Color.blue, out float h, out float s, out float v);
 
             v = Mathf.Clamp(v - delta * DarkeningStep, MinValue, 1f);
             h = Mathf.Lerp(h, BlueHue, Mathf.Clamp01(delta * HueShiftStrength));
