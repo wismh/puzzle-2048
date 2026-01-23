@@ -25,17 +25,17 @@ namespace Project.Features.BoardModule
             Dispose();
         }
         
-        public void Initialize()
+        private void Initialize()
         {
             _boardCubeController.OnShoot += SpawnNewCube;
         }
         
-        public void Dispose()
+        private void Dispose()
         {
             _boardCubeController.OnShoot -= SpawnNewCube;
         }
 
-        private void SpawnNewCube()
+        public void SpawnNewCube()
         {
             var cube = _boardCubeSpawner.Spawn();
             var rd = cube.GetComponent<Rigidbody>();

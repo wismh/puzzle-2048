@@ -13,6 +13,7 @@ namespace Project.Features.BoardModule
         
         public BoardCubeSpawner BoardCubeSpawner => _boardCubeSpawner;
         public BoardCubeController BoardCubeController => _boardCubeController;
+        public BoardCubeSpawnMediator BoardCubeSpawnMediator => _boardCubeSpawnMediator;
         public BoardView BoardView => _boardView;
 
         [Inject]

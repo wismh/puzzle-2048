@@ -15,6 +15,9 @@ namespace Project.Features.CubeModule
         {
             _baseTypes = baseTypes;
             _colorStrategy = colorStrategy;
+
+            foreach (var type in _baseTypes)
+                _cache.Add(type.Number, type);
         }
 
         public CubeType Get(int number)

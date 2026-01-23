@@ -25,7 +25,7 @@ namespace Project.Features.CubeModule
 
         private void Merge(CubeContext cube)
         {
-            Object.Destroy(cube.gameObject);   
+            cube.Destroy(); 
             _context.Type = _cubeTypeFactory.Get(_context.Type.Number * 2);
         }
         
