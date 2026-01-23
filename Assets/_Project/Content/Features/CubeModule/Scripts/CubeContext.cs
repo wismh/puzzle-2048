@@ -11,6 +11,8 @@ namespace Project.Features.CubeModule
         private CubeMergeController _cubeMergeController;
         private CubePool _cubePool;
         
+        private Rigidbody _rigidBody;
+        
         public CubeType Type
         {
             get => _type;
@@ -21,6 +23,8 @@ namespace Project.Features.CubeModule
             }
         }
         
+        public Rigidbody RigidBody => _rigidBody;
+        
         [Inject]
         public void InjectDependencies(CubePool cubePool, CubeMergeController.Factory mergeControllerFactory)
         {
@@ -28,9 +32,14 @@ namespace Project.Features.CubeModule
             _cubeMergeController = mergeControllerFactory.Create(this);
         }
 
-        public void OnCollisionEnter(Collision collision)
+        private void Awake()
         {
-            _cubeMergeController.OnCollisionEnter(collision);
+            _rigidBody = GetComponent<Rigidbody>();
+        }
+        
+        public void OnCollisionStay(Collision collision)
+        {
+            _cubeMergeController.HandleCollision(collision);
         }
 
         public void Destroy()

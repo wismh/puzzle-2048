@@ -6,5 +6,6 @@ namespace Project.Features.CubeModule
     public class CubeConfig : ScriptableObject
     {
         [field: SerializeField] public float MinSqrImpulseToMerge { get; private set; }
+        [field: SerializeField] public float TossImpulse { get; private set; }
     }
 }

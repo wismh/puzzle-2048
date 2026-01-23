@@ -22,8 +22,11 @@ namespace Project.Features.CubeModule
             _context = context;
         }
         
-        public void OnCollisionEnter(Collision collision)
+        public void HandleCollision(Collision collision)
         {
+            if (!collision.gameObject.activeInHierarchy)
+                return;
+            
             if (!collision.transform.TryGetComponent<CubeContext>(out var cubeContext))
                 return;
 
@@ -36,6 +39,9 @@ namespace Project.Features.CubeModule
 
         private void Merge(CubeContext cube)
         {
+            _context.RigidBody.linearVelocity = Vector3.zero;
+            _context.RigidBody.AddForce(Vector3.up * _cubeConfig.TossImpulse, ForceMode.Impulse);
+            
             _context.Type = _cubeTypeFactory.Get(_context.Type.Number * 2);
             cube.Destroy();    
             

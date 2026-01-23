@@ -61,7 +61,7 @@ Shader "Custom/CubeShader"
 
                 float2 tileOffset = float2(tileX, tileY) * tileSize;
 
-                float2 uv = tileOffset + frac(i.uv) * tileSize;
+                float2 uv = tileOffset + (1 - frac(i.uv)) * tileSize;
 
                 return tex2D(_MainTex, uv);
             }

@@ -13,3 +13,4 @@ MonoBehaviour:
   m_Name: CubeConfig_Default
   m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.BoardConfig
   <MinSqrImpulseToMerge>k__BackingField: 2
+  <TossImpulse>k__BackingField: 5
