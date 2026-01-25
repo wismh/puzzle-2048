@@ -12,5 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff873ad254a541388fc5e07dcbaf11a2, type: 3}
   m_Name: CubeConfig_Default
   m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.BoardConfig
+  <MergeInterval>k__BackingField: 0.3
   <MinSqrImpulseToMerge>k__BackingField: 1
   <TossImpulse>k__BackingField: 5
+  <UpTossWeight>k__BackingField: 1
+  <SideTossWeight>k__BackingField: 0.5

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Project.Core.AssetLoaderModule;
+using Project.Core.ObjectRegistryModule;
 using Project.Generated;
 using UnityEngine;
 using Zenject;
@@ -21,7 +22,14 @@ namespace Project.Features.CubeModule
             var cubeConfig = addressablesAssetLoaderService.LoadAsset<CubeConfig>(
                 Address.DefaultLocalGroup.CubeConfig
             );
+
+            Container.Bind<IObjectRegistry<CubeContext>>()
+                .To<ObjectRegistry<CubeContext>>()
+                .AsSingle();
             
+            Container.BindFactory<CubeContext, RegistryLifecycle<CubeContext>, RegistryLifecycle<CubeContext>.Factory>()
+                .AsTransient();
+
             Container.Bind<CubeConfig>()
                 .FromInstance(cubeConfig)
                 .AsSingle();
