@@ -24,6 +24,7 @@ namespace Project.Features.CubeModule
         }
         
         public Rigidbody RigidBody => _rigidBody;
+        public CubeView View => _view;
         
         [Inject]
         public void InjectDependencies(CubePool cubePool, CubeMergeController.Factory mergeControllerFactory)

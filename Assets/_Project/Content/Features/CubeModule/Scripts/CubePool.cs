@@ -7,6 +7,8 @@ namespace Project.Features.CubeModule
     {
         protected override void Reinitialize(CubeContext item)
         {
+            item.View.TrailRenderer.emitting = false;
+            
             var rd = item.GetComponent<Rigidbody>();
             rd.isKinematic = true;
             rd.linearVelocity = Vector3.zero;
@@ -18,6 +20,7 @@ namespace Project.Features.CubeModule
         protected override void OnDespawned(CubeContext item)
         {
             item.gameObject.SetActive(false);
+            item.View.TrailRenderer.emitting = false;
         }
     }
 }

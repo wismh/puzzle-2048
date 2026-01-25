@@ -53,8 +53,7 @@ namespace Project.Features.BoardModule
         public void SpawnNewCube()
         {
             var cube = _boardCubeSpawner.Spawn();
-            var rd = cube.GetComponent<Rigidbody>();
-            _boardView.SetCurrentCube(rd);
+            _boardView.SetCurrentCube(cube);
         }
         
         public class Factory : PlaceholderFactory<BoardContext, BoardCubeSpawnMediator> {}

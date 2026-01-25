@@ -29,12 +29,26 @@ namespace Project.Features.CubeModule
             
             if (!collision.transform.TryGetComponent<CubeContext>(out var cubeContext))
                 return;
-
-            if (collision.impulse.sqrMagnitude < _cubeConfig.MinSqrImpulseToMerge)
+            
+            if (cubeContext.Type.Number != _context.Type.Number)
                 return;
             
-            if (cubeContext.Type.Number == _context.Type.Number)
-                Merge(cubeContext);
+            float impulseEstimate =
+                collision.relativeVelocity.sqrMagnitude *
+                _context.RigidBody.mass;
+            
+            if (impulseEstimate  < _cubeConfig.MinSqrImpulseToMerge)
+                return;
+            
+            Merge(cubeContext);
+            
+            // WHY I DON'T USE HERE collision.impulse: 
+            // collision.impulse is unreliable for gameplay logic:
+            // it can be zero for continuous contacts, low-speed collisions,
+            // kinematic rigidbodies, or when the physics solver resolves
+            // the collision without generating an impulse.
+            // relativeVelocity is always available and better represents
+            // the actual impact strength between objects.
         }
 
         private void Merge(CubeContext cube)
@@ -43,7 +57,7 @@ namespace Project.Features.CubeModule
             _context.RigidBody.AddForce(Vector3.up * _cubeConfig.TossImpulse, ForceMode.Impulse);
             
             _context.Type = _cubeTypeFactory.Get(_context.Type.Number * 2);
-            cube.Destroy();    
+            cube.Destroy();
             
             _signalBus.Fire(new CubeMergeSignal() {
                 CubeType = _context.Type

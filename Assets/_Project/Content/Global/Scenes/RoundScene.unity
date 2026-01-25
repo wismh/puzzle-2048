@@ -867,9 +867,41 @@ PrefabInstance:
       propertyPath: _cube
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2529610800433907122, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 3556221150869991976, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4886863556163196237, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5967454580632510386, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6367957434869145231, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6685140207834088032, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 7027717468762827341, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
       propertyPath: m_Name
       value: Board
+      objectReference: {fileID: 0}
+    - target: {fileID: 7027717468762827341, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7511198917145806943, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 7784841653708767859, guid: db84752462ebf4d478c6ee9aef113e49, type: 3}
       propertyPath: m_LocalPosition.x
