@@ -8,8 +8,8 @@ namespace Project.Features.CubeModule
     {
         [SerializeField] private CubeView _view;
         
-        private CubeMergeController _cubeMergeController;
         private RegistryLifecycle<CubeContext> _registry;
+        private CubeMergeController _cubeMergeController;
         private Rigidbody _rigidBody;
         private CubePool _cubePool;
         private CubeType _type;
@@ -26,6 +26,7 @@ namespace Project.Features.CubeModule
         
         public Rigidbody RigidBody => _rigidBody;
         public CubeView View => _view;
+        public CubeMergeController MergeController => _cubeMergeController;
         
         public float LastMergeTime { get; set; }
         public float ShootTime { get; set; }
@@ -45,17 +46,9 @@ namespace Project.Features.CubeModule
             _rigidBody = GetComponent<Rigidbody>();
         }
         
-        public void OnCollisionEnter(Collision collision)
-        {
-            _cubeMergeController.HandleCollision(collision);
-        }
-        
-        public void OnCollisionStay(Collision collision)
-        {
-            _cubeMergeController.HandleCollision(collision);
-        }
+       
 
-        public void Destroy()
+        public void Despawn()
         {
             _cubePool.Despawn(this);
         }

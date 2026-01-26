@@ -162,6 +162,7 @@ GameObject:
   - component: {fileID: 5319846429141170604}
   - component: {fileID: 8058322330408352614}
   - component: {fileID: 7916980356860857456}
+  - component: {fileID: 7804557213604887532}
   - component: {fileID: 1451354463977816835}
   m_Layer: 0
   m_Name: Cube
@@ -214,6 +215,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.CubeContext
   _view: {fileID: 8058322330408352614}
+--- !u!114 &7804557213604887532
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7302569032314404780}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 867442edf7e0458583c0f15e77d58907, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.CubeCollisionForwarder
+  _context: {fileID: 7916980356860857456}
 --- !u!54 &1451354463977816835
 Rigidbody:
   m_ObjectHideFlags: 0

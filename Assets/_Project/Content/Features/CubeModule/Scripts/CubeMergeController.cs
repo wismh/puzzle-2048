@@ -8,7 +8,7 @@ namespace Project.Features.CubeModule
     {
         private readonly CubeTypeFactory _cubeTypeFactory;
         private readonly CubeContext _context;
-        private readonly CubeConfig _cubeConfig;
+        private readonly CubeConfig _config;
         private readonly SignalBus _signalBus;
         private readonly IObjectRegistry<CubeContext> _registry;
         
@@ -21,7 +21,7 @@ namespace Project.Features.CubeModule
         {
             _cubeTypeFactory = cubeTypeFactory;
             _signalBus = signalBus;
-            _cubeConfig = config;
+            _config = config;
             _registry = registry;
             _context = context;
         }
@@ -31,21 +31,28 @@ namespace Project.Features.CubeModule
             if (!collision.gameObject.activeInHierarchy)
                 return;
             
-            if (!collision.transform.TryGetComponent<CubeContext>(out var cubeContext))
+            if (!collision.transform.TryGetComponent<CubeContext>(out var other))
                 return;
             
-            if (cubeContext.Type.Number != _context.Type.Number)
+            if (other.Type.Number != _context.Type.Number)
                 return;
             
+            if (!HasEnoughImpact(collision))
+                return;
+
+            if (!CanMerge(other))
+                return;
+            
+            Merge(other);
+        }
+        
+        private bool HasEnoughImpact(Collision collision)
+        {
             float impulseEstimate =
                 collision.relativeVelocity.sqrMagnitude *
                 _context.RigidBody.mass;
             
-            if (impulseEstimate  < _cubeConfig.MinSqrImpulseToMerge)
-                return;
-            
-            Merge(cubeContext);
-            
+            return impulseEstimate >= _config.MinSqrImpulseToMerge;
             // WHY I DON'T USE HERE collision.impulse: 
             // collision.impulse is unreliable for gameplay logic:
             // it can be zero for continuous contacts, low-speed collisions,
@@ -54,44 +61,78 @@ namespace Project.Features.CubeModule
             // relativeVelocity is always available and better represents
             // the actual impact strength between objects.
         }
-
-        private void Merge(CubeContext cube)
+        
+        private bool CanMerge(CubeContext other)
         {
-            if (
-                Time.time - _context.LastMergeTime < _cubeConfig.MergeInterval ||
-                Time.time - cube.LastMergeTime < _cubeConfig.MergeInterval
-                )
-                return;
-            
+            float time = Time.time;
+
+            return
+                time - other.LastMergeTime > _config.MergeInterval &&
+                time - _context.LastMergeTime > _config.MergeInterval;
+        }
+        
+        private void Merge(CubeContext other)
+        {
             _context.LastMergeTime = Time.time;
-            _context.Type = _cubeTypeFactory.Get(_context.Type.Number * 2);
+            other.LastMergeTime = Time.time;
+
+            ApplyMergeResult();
+            TossAfterMerge();
+            DestroyMergedCube(other);
+            NotifyMerged();
+        }
+
+        private void ApplyMergeResult()
+        {
+            int nextNumber = _context.Type.Number * 2;
+            _context.Type = _cubeTypeFactory.Get(nextNumber);
+        }
+
+        private void TossAfterMerge()
+        {
+            var directionToNearest = GetDirectionToNearestSameCube();
             
+            var tossDirection =
+                (Vector3.up * _config.UpTossWeight +
+                    directionToNearest * _config.SideTossWeight)
+                .normalized;
+            
+            _context.RigidBody.linearVelocity = Vector3.zero;
+            _context.RigidBody.AddForce(
+                tossDirection * _config.TossImpulse,
+                ForceMode.Impulse);
+        }
+        
+        private Vector3 GetDirectionToNearestSameCube()
+        {
             var nearest = _registry.FindNearest(
                 _context.transform.position,
                 item => item.transform.position,
-                item => 
-                    item.gameObject.activeInHierarchy && 
+                item =>
+                    item.gameObject.activeInHierarchy &&
                     item.Type != null &&
                     item.Type.Number == _context.Type.Number &&
                     item != _context
             );
             
-            var directionToNearest = nearest ? 
-                (nearest.transform.position - _context.transform.position).normalized :
-                Vector3.zero;
-            directionToNearest.y = 0;
+            if (!nearest)
+                return Vector3.zero;
             
-            var direction = (
-                Vector3.up * _cubeConfig.UpTossWeight  + 
-                directionToNearest * _cubeConfig.SideTossWeight
-                ).normalized;
+            var direction = nearest.transform.position - _context.transform.position;
+            direction.y = 0;
             
-            _context.RigidBody.linearVelocity = Vector3.zero;
-            _context.RigidBody.AddForce(direction * _cubeConfig.TossImpulse, ForceMode.Impulse);
-            
-            cube.Destroy();
-            
-            _signalBus.Fire(new CubeMergeSignal() {
+            return direction.normalized;
+        }
+        
+        private void DestroyMergedCube(CubeContext other)
+        {
+            other.Despawn();
+        }
+
+        private void NotifyMerged()
+        {
+            _signalBus.Fire(new CubeMergeSignal
+            {
                 CubeType = _context.Type
             });
         }
