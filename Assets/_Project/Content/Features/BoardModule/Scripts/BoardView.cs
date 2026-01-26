@@ -11,6 +11,7 @@ namespace Project.Features.BoardModule
 
         public Transform StartPoint => _startPoint;
         public Vector3 StartPosition => _startPoint.position;
+        public bool IsCharged => _cube;
 
         public void SetCurrentCube(CubeContext cube)
         {

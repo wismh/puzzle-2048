@@ -55,9 +55,9 @@ namespace Project.Features.BoardModule
 
         private void Release()
         {
-            if (!_isDragging)
+            if (!_isDragging || !_view.IsCharged)
                 return;
-
+            
             _isDragging = false;
             _view.Shoot(_boardConfig.Force);   
             
