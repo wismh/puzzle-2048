@@ -1,10 +1,11 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
 namespace Project.Features.BoardModule
 {
-    public class BoardCubeSpawnMediator
+    public class BoardCubeSpawnMediator : IInitializable, IDisposable
     {
         private readonly BoardCubeSpawner _boardCubeSpawner;
         private readonly BoardCubeController _boardCubeController;
@@ -20,21 +21,14 @@ namespace Project.Features.BoardModule
             _boardView = boardContext.BoardView;
             _boardCubeSpawner = boardContext.BoardCubeSpawner;
             _boardCubeController = boardContext.BoardCubeController;
-
-            Initialize();
-        }
-
-        ~BoardCubeSpawnMediator()
-        {
-            Dispose();
         }
         
-        private void Initialize()
+        public void Initialize()
         {
             _boardCubeController.OnShoot += Recharge;
         }
         
-        private void Dispose()
+        public void Dispose()
         {
             _boardCubeController.OnShoot -= Recharge;
         }

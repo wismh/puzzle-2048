@@ -5,7 +5,7 @@ using Zenject;
 
 namespace Project.Features.BoardModule
 {
-    public class BoardCubeController 
+    public class BoardCubeController : IInitializable, IDisposable
     {
         public event Action OnShoot;
         
@@ -27,22 +27,15 @@ namespace Project.Features.BoardModule
             _view = boardView;
             _boardConfig = boardConfig;
             _inputManager = inputManager;
-            
-            Initialize();
-        }
-
-        ~BoardCubeController()
-        {
-            Dispose();
         }
         
-        private void Initialize()
+        public void Initialize()
         {
             _inputManager.OnDrag += Drag;
             _inputManager.OnRelease += Release;
         }
         
-        private void Dispose()
+        public void Dispose()
         {
             _inputManager.OnDrag -= Drag;
             _inputManager.OnRelease -= Release;

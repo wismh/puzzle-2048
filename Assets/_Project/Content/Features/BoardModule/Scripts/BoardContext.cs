@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using Zenject;
 
 namespace Project.Features.BoardModule
@@ -26,6 +27,18 @@ namespace Project.Features.BoardModule
             _boardCubeSpawner = boardCubeSpawnerFactory.Create(_boardView);
             _boardCubeController = boardCubeControllerFactory.Create(_boardView);
             _boardCubeSpawnMediator = boardCubeSpawnMediatorFactory.Create(this);
+        }
+
+        private void Start()
+        {
+            _boardCubeController.Initialize();
+            _boardCubeSpawnMediator.Initialize();
+        }
+
+        private void OnDestroy()
+        {
+            _boardCubeController.Dispose();   
+            _boardCubeSpawnMediator.Dispose();
         }
     }
 }
