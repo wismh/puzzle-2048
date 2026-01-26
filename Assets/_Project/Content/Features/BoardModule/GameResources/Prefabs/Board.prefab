@@ -235,6 +235,7 @@ GameObject:
   - component: {fileID: 1958510024185783971}
   - component: {fileID: 5060315954278776251}
   - component: {fileID: 5904739630598322763}
+  - component: {fileID: 3139935905695503164}
   m_Layer: 0
   m_Name: CrossLine
   m_TagString: Untagged
@@ -314,6 +315,19 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3139935905695503164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4886863556163196237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3c6c45b2aa3ad74baa2ea1793b9f6b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Features.GamePlayModule.DeathLineController
+  _deathLine: {fileID: 1958510024185783971}
 --- !u!1 &5967454580632510386
 GameObject:
   m_ObjectHideFlags: 0

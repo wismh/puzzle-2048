@@ -1,6 +1,6 @@
 using Zenject;
 
-namespace Project.Features.GameFlowStateMachineModule
+namespace Project.Features.GameFlowModule
 {
     public class GameFlowStateMachineInstaller : Installer<GameFlowStateMachineInstaller> 
     {
@@ -14,10 +14,7 @@ namespace Project.Features.GameFlowStateMachineModule
             
             Container.Bind<StartRoundFlowState>()
                 .AsSingle();
-
-            Container.Bind<GoMenuFlowState>()
-                .AsSingle();
-
+            
             Container.Bind<ReloadRoundFlowState>()
                 .AsSingle();
         }

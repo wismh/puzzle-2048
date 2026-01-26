@@ -46,6 +46,7 @@ namespace Project.Features.BoardModule
             _cube.RigidBody.linearVelocity = Vector3.zero;
             _cube.RigidBody.AddForce(_startPoint.forward * force, ForceMode.Impulse);
             _cube.View.TrailRenderer.emitting = true;
+            _cube.ShootTime = Time.time;
             SetCurrentCube(null);
         }
     }

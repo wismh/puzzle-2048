@@ -28,6 +28,7 @@ namespace Project.Features.CubeModule
         public CubeView View => _view;
         
         public float LastMergeTime { get; set; }
+        public float ShootTime { get; set; }
         
         [Inject]
         public void InjectDependencies(CubePool cubePool,

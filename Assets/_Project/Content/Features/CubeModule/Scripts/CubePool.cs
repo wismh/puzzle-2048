@@ -15,6 +15,8 @@ namespace Project.Features.CubeModule
             
             item.transform.rotation = Quaternion.identity;
             item.gameObject.SetActive(true);
+
+            item.ShootTime = -1f;
         }
 
         protected override void OnDespawned(CubeContext item)

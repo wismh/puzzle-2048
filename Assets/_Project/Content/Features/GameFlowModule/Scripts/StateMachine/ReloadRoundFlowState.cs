@@ -2,7 +2,7 @@
 using Project.Core.StateMachineModule;
 using Project.Generated;
 
-namespace Project.Features.GameFlowStateMachineModule
+namespace Project.Features.GameFlowModule
 {
     public class ReloadRoundFlowState : StateBase
     {
