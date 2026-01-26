@@ -1,6 +1,6 @@
 using Project.Core.AssetLoaderModule;
 using Project.Core.SceneLoaderServiceModule;
-using Project.Features.GameFlowStateMachineModule;
+using Project.Features.GameFlowModule;
 using UnityEngine;
 using Zenject;
 
@@ -12,9 +12,10 @@ namespace Project.Features.GameBootstrapModule
     {
         public override void InstallBindings()
         {
+            SignalBusInstaller.Install(Container);
             SceneLoaderServiceModuleInstaller.Install(Container);
-            GameFlowStateMachineInstaller.Install(Container);
             AssetLoaderInstaller.Install(Container);
+            GameFlowInstaller.Install(Container);
         }
     }
 }

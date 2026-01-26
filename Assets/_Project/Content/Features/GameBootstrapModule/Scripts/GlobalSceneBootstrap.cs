@@ -1,4 +1,4 @@
-﻿using Project.Features.GameFlowStateMachineModule;
+﻿using Project.Features.GameFlowModule;
 using UnityEngine;
 using Zenject;
 
@@ -13,6 +13,6 @@ namespace Project.Features.GameBootstrapModule
             _gameFlowStateMachine = gameFlowStateMachine;
 
         private void Start() =>
-            _gameFlowStateMachine.Enter<GoMenuFlowState>();
+            _gameFlowStateMachine.Enter<StartRoundFlowState>();
     }
 }

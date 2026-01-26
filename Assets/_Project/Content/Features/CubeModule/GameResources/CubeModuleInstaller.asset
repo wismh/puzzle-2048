@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86331223a7af46608aa5b488695f96dd, type: 3}
+  m_Name: CubeModuleInstaller
+  m_EditorClassIdentifier: Assembly-CSharp::Project.Features.CubeModule.CubeModuleInstaller
+  _baseTypes:
+  - {fileID: 11400000, guid: ef7978a0a26968b489645664be92f940, type: 2}
+  - {fileID: 11400000, guid: 18e96295f19ab964993102d2158cf2d6, type: 2}
+  - {fileID: 11400000, guid: 2096cb97e6e348f48a14275c083d9d6f, type: 2}
+  - {fileID: 11400000, guid: 9b9d771ed27f3d34eadbab917db1a0b3, type: 2}
+  - {fileID: 11400000, guid: 102448fdb6e45e94a8533a663c3f38f3, type: 2}
+  - {fileID: 11400000, guid: a3b2578d210167944bb42c026a1311d7, type: 2}
+  - {fileID: 11400000, guid: df95254174f643d429508b45217f3b5a, type: 2}
+  - {fileID: 11400000, guid: 90901e4a26738464f96a1b62b9a39876, type: 2}
+  - {fileID: 11400000, guid: a896fcdcc0134654b81109e34dd76e09, type: 2}
+  - {fileID: 11400000, guid: 4d20dd72dcf91704b9ef3c618ba9da0e, type: 2}
+  - {fileID: 11400000, guid: 25d7be945bfb5ea44b636fa4545f87d7, type: 2}
+  - {fileID: 11400000, guid: da125b8711055334889beb3156c00573, type: 2}
+  _initialPoolSize: 10
+  _cubePrefab: {fileID: 7916980356860857456, guid: 27755af5c3dc0074b9703b72320b0172, type: 3}
